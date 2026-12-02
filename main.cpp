@@ -1,54 +1,85 @@
-// ------------- FILE HEADER -------------
-// Author ✅: 
-// Assignment ✅:
-// Date ✅:
-// Citations: 
-
-
-// ------------- CODE -------------
+/******************************************************************************
+# Author:           Andy Joy
+# Assignment:       Assignment 7
+# Date:             11/27/2026
+# Description:      This program shows some of the uses of pointers by swapping
+#                   variables and doing calculations. The first function swaps
+#                   the integers, the second divides/modulus, and the third
+#                   uses power.
+# Input:            valA (integer), valB (integer).
+# Output:           valA (integer), valB (integer).
+# Sources:          N/A
+#******************************************************************************/
 #include <iostream>
-
+#include <iomanip>
 using namespace std;
 
-// Function prototypes (if any)
+//Function prototypes
+void swapArgs(int *, int *);
+void divideArgs(int *, int *);
+void powerArgs(int *, int *);
 
-
-// Main function
-// https://en.cppreference.com/w/cpp/language/main_function.html
+//main function
 int main() {
-  cout << "Hello, World!" << endl;
+  int valA;
+  int valB;
+
+  cout << "Enter integer 1: ";
+  cin >> valA;
+  cout << "Enter integer 2: ";
+  cin >> valB;
+
+  if (valA == 0 && valB == 0) {
+    cout << "\nNo operations performed!" << endl;
+  }
+  else {
+    cout << "\nBefore call to swapArgs a: " << valA << " b: " << valB << endl;
+
+    swapArgs(&valA, &valB);
+    cout << "After call to swapArgs a: " << valA << " b: " << valB << endl;
+
+    if (valB == 0) {
+      cout << "After call to divideArgs a: Error! Cannot divide by 0!!!" << endl;
+    }
+    else {
+      divideArgs(&valA, &valB);
+      cout << "After call to divideArgs a: " << valA << " b: " << valB << endl;
+    }
+    powerArgs(&valA, &valB);
+    cout << "After call to powerArgs a: " << valA << " b: " << valB << endl;
+
+    cout << "\nGoodbye!" << endl;
+  }
   return 0;
 }
 
-// Function implementations (if any)
+//swapArgs function swaps the values in the given addresses.
+void swapArgs(int *valAAddress, int *valBAddress) {
+  int tempVal = *valAAddress;
 
+  *valAAddress = *valBAddress;
+  *valBAddress = tempVal;
+}
 
-// ------------- DESIGN -------------
-/* 
-Program Name:
+//divideArgs function divides the first value by the second, and then stores it in the first variable.
+//Then it uses modulus to store the remainder in the second variable.
+void divideArgs(int *valAAddress, int *valBAddress) {
+  int tempVal = *valAAddress;
 
-Program Description:
+  *valAAddress = tempVal / *valBAddress;
+  *valBAddress = tempVal % *valBAddress;
+}
 
-Design:
-A. INPUT
-Define the input variables including name data type. 
-
-B. OUTPUT
-Define the output variables including data types. 
-
-C. CALCULATIONS
-Describe calculations used by algorithms in step D.  
-List all formulas. 
-If there are no calculations needed, state there are no calculations.
-
-D. LOGIC and ALGORITHMS
-Design the logic of your program using pseudocode or flowcharts. 
-Use conditionals, loops, functions or array constructs.
-List the steps in transforming inputs into outputs. 
-https://github.com/Glen-Sasek-PCC-Instructor/2025-06-22/blob/main/Pseudocode-Reference.txt
-
-
-SAMPLE RUNS
-Copy from assignment document.
-
-*/
+//powerArgs function puts the first value to the power of the second variable. Ignores negative powers.
+void powerArgs(int *valAAddress, int *valBAddress) {
+  int tempVal = *valAAddress;
+  
+  if (*valBAddress > 0) {
+    for (int i = 0; i < *valBAddress - 1; i++) {
+     *valAAddress *= tempVal;
+    }
+  }
+  else if (*valBAddress == 0) {
+    *valAAddress = 1;
+  }
+}
